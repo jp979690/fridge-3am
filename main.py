@@ -97,6 +97,15 @@ def draw_guilty_cake(draw):
         draw.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=CHOC)
 
 
+def draw_cheese_wedge(draw):
+    # A wedge of cheese on the bottom shelf, wide awake and worried too.
+    draw.polygon([(740, 880), (880, 880), (880, 800)], fill=(250, 214, 90), outline=INK, width=4)
+    for hx, hy in ((800, 852), (836, 868), (856, 832)):
+        draw.ellipse([hx - 8, hy - 8, hx + 8, hy + 8], fill=(214, 164, 40))
+    eyes(draw, 838, 824, 14, 7)
+    worried_mouth(draw, 838, 842, 8)
+
+
 def main():
     canvas = Image.new("RGB", (SIZE, SIZE), NIGHT)
     draw = ImageDraw.Draw(canvas)
@@ -105,6 +114,7 @@ def main():
     draw_milk_guard(draw)
     draw_meeting_tubs(draw)
     draw_guilty_cake(draw)
+    draw_cheese_wedge(draw)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     canvas.save(OUT, "PNG")
 
